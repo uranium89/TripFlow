@@ -1,6 +1,7 @@
 import { logout, useAuth } from "wasp/client/auth";
 import { Link } from "wasp/client/router";
 import Logo from "../../assets/wasp-logo-rounded.svg";
+import { vi } from "../../i18n/vi";
 import { Button, ButtonLink } from "./Button";
 
 export function Header() {
@@ -11,22 +12,22 @@ export function Header() {
       <div className="flex w-full max-w-(--breakpoint-lg) items-center justify-between p-4 px-12">
         <Link to="/" className="flex items-center gap-2">
           <img src={Logo} alt="Wasp logo" className="h-10 w-10" />
-          <h1 className="text-2xl font-semibold">TripFlow</h1>
+          <h1 className="text-2xl font-semibold">{vi.app.name}</h1>
         </Link>
         <nav>
           <ul className="flex gap-4 font-semibold">
             {user ? (
               <li>
-                <Button onClick={logout}>Log out</Button>
+                <Button onClick={logout}>{vi.nav.logout}</Button>
               </li>
             ) : (
               <>
                 <li>
-                  <ButtonLink to="/signup">Sign up</ButtonLink>
+                  <ButtonLink to="/signup">{vi.nav.signup}</ButtonLink>
                 </li>
                 <li>
                   <ButtonLink to="/login" variant="ghost">
-                    Login
+                    {vi.nav.login}
                   </ButtonLink>
                 </li>
               </>
