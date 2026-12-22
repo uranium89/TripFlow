@@ -36,7 +36,8 @@
   ],
   "scripts": {
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:seed": "node --experimental-strip-types prisma/seed.ts"
   },
   "overrides": {
     "semver": "^7.8.6",

@@ -78,6 +78,9 @@ export function CatalogPage() {
   return (
     <div className="mx-auto w-full max-w-6xl p-8">
       <h1 className="text-2xl font-bold">{vi.catalog.title}</h1>
+      <p className="mt-1 text-sm">
+        <a className="underline" href="/admin/catalog/import">Import CSV/JSON</a>
+      </p>
       {message && <p className="mt-2 text-sm text-green-700">{message}</p>}
 
       <h2 className="mt-8 font-semibold">{vi.catalog.createTour}</h2>
