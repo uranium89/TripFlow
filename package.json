@@ -38,6 +38,7 @@
     "test": "vitest run"
   },
   "overrides": {
-    "semver": "^7.8.6"
+    "semver": "^7.8.6",
+    "nodemailer": "^10.6.7"
   }
 }
