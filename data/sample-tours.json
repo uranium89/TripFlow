@@ -1,0 +1,68 @@
+{
+  "note": "SAIGONTOURIST PILOT SAMPLE DATA — realistic structures for Customer-0 demo only, not live inventory. All tours are flagged isSample=true.",
+  "tours": [
+    {
+      "code": "SGN-DALAT-3D2N",
+      "title": "[Mẫu pilot] Đà Lạt mộng mơ 3 ngày 2 đêm",
+      "slug": "mau-pilot-da-lat-3-ngay",
+      "category": "DOMESTIC",
+      "summary": "Hái dâu tại vườn, tham quan hồ Xuân Hương, thiền viện Trúc Lâm.",
+      "durationDays": 3,
+      "depositPercent": 30,
+      "holdTtlHours": 24,
+      "reminderDays": [14, 7, 3, 1],
+      "departures": [
+        { "departureDate": "2027-02-05T00:00:00.000Z", "returnDate": "2027-02-07T00:00:00.000Z", "adultPriceVnd": 5990000, "childPriceVnd": 3990000, "capacity": 30 },
+        { "departureDate": "2027-02-19T00:00:00.000Z", "returnDate": "2027-02-21T00:00:00.000Z", "adultPriceVnd": 6490000, "childPriceVnd": 4290000, "capacity": 30 }
+      ]
+    },
+    {
+      "code": "SGN-PHUQUOC-4D3N",
+      "title": "[Mẫu pilot] Phú Quốc biển xanh 4 ngày 3 đêm",
+      "slug": "mau-pilot-phu-quoc-4-ngay",
+      "category": "DOMESTIC",
+      "summary": "Tour đảo Phú Quốc: cáp treo Hòn Thơm, lặn ngắm san hô, hoàng hôn Sunset Town.",
+      "durationDays": 4,
+      "depositPercent": 30,
+      "holdTtlHours": 24,
+      "reminderDays": [14, 7, 3, 1],
+      "departures": [
+        { "departureDate": "2027-03-04T00:00:00.000Z", "returnDate": "2027-03-07T00:00:00.000Z", "adultPriceVnd": 8990000, "childPriceVnd": 5990000, "capacity": 40 }
+      ]
+    },
+    {
+      "code": "SGN-BANGKOK-4D3N",
+      "title": "[Mẫu pilot] Bangkok – Pattaya 4 ngày 3 đêm",
+      "slug": "mau-pilot-bangkok-pattaya",
+      "category": "OUTBOUND",
+      "summary": "Tour nước ngoài mẫu: Bangkok, Pattaya, đảo Coral, buffet quốc tế.",
+      "durationDays": 4,
+      "depositPercent": 30,
+      "holdTtlHours": 24,
+      "reminderDays": [14, 7, 3, 1],
+      "departures": [
+        { "departureDate": "2027-04-08T00:00:00.000Z", "returnDate": "2027-04-11T00:00:00.000Z", "adultPriceVnd": 12990000, "childPriceVnd": 8990000, "capacity": 25 }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "title": "Chính sách hủy tour",
+      "category": "CANCELLATION",
+      "version": 1,
+      "content": "Hủy tour trước ngày khởi hành từ 15 ngày trở lên được hoàn 100% tiền đặt cọc. Hủy trước 7–14 ngày bị phạt 50% tiền cọc. Hủy trong vòng 7 ngày trước khởi hành bị phạt 100% tiền cọc. Khách hàng cần thông báo hủy qua kênh đã đặt tour để được TripFlow xác nhận."
+    },
+    {
+      "title": "Chính sách đặt cọc và thanh toán cuối",
+      "category": "PAYMENT",
+      "version": 1,
+      "content": "Khách hàng đặt cọc 30% giá tour để giữ chỗ trong 24 giờ qua chuyển khoản VietQR. Số tiền còn lại (70%) thanh toán trước ngày khởi hành; hệ thống gửi nhắc thanh toán tại T-14, T-7, T-3 và T-1. Quá 24 giờ chưa đặt cọc, chỗ giữ sẽ tự động được giải phóng."
+    },
+    {
+      "title": "Chính sách trẻ em",
+      "category": "CHILD_POLICY",
+      "version": 1,
+      "content": "Trẻ em dưới 6 tuổi miễn phí khi đi cùng 2 người lớn (tối đa 1 trẻ/tour). Trẻ từ 6 đến 11 tuổi tính 75% giá người lớn. Từ 12 tuổi tính như người lớn. Giá trẻ em áp dụng tại thời điểm đặt tour và được ghi trong xác nhận của khách hàng."
+    }
+  ]
+}
