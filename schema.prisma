@@ -118,7 +118,11 @@ model PolicyDocument {
   category  String
   content   String   @db.Text
   version   Int      @default(1)
-  isActive  Boolean  @default(true)
+  isActive  Boolean @default(true)
+  // GENERATED ALWAYS AS (to_tsvector('simple', unaccent(title || ' ' || content))) STORED
+  // (see migrations/*_policy_fts). Declared Unsupported so Prisma schema stays
+  // the source of truth for migrate-dev diffs; all reads use parameterized raw SQL.
+  searchVector Unsupported("tsvector")?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
