@@ -9,6 +9,7 @@ import { userSignupFields } from "./src/auth/email/userSignupFields" with { type
 import { HomePage } from "./src/home/HomePage" with { type: "ref" };
 import { getMe } from "./src/auth/queries" with { type: "ref" };
 import { healthCheck } from "./src/health" with { type: "ref" };
+import { catalogSpec } from "./src/catalog/catalog.wasp";
 
 export default app({
   name: "tripflow",
@@ -44,6 +45,7 @@ export default app({
   },
   spec: [
     api("GET", "/health", healthCheck, { auth: false }),
+    catalogSpec,
     query(getMe, { entities: ["User"] }),
     route("HomeRoute", "/", page(HomePage)),
     route("LoginRoute", "/login", page(LoginPage)),

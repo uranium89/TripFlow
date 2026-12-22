@@ -16,19 +16,24 @@ export type AuditEventInput = {
   ipHash?: string | null;
 };
 
+type AuditCreateArgs = {
+  data: {
+    actorId: string | null;
+    actorRole: UserRole | null;
+    action: string;
+    entityType: string;
+    entityId: string | null;
+    beforeMasked: unknown;
+    afterMasked: unknown;
+    ipHash: string | null;
+  };
+};
+
+// `never` param keeps this structural type assignable from the real Prisma
+// delegate (whose overloaded `create` is not assignable to a narrower
+// signature); the single call site below casts back to the concrete args.
 type AuditLogCreateClient = {
-  create: (args: {
-    data: {
-      actorId: string | null;
-      actorRole: UserRole | null;
-      action: string;
-      entityType: string;
-      entityId: string | null;
-      beforeMasked: unknown;
-      afterMasked: unknown;
-      ipHash: string | null;
-    };
-  }) => Promise<unknown>;
+  create: (args: never) => Promise<unknown>;
 };
 
 export type AuditEntities = { AuditLog: AuditLogCreateClient };
@@ -37,7 +42,10 @@ export async function recordAuditEvent(
   entities: AuditEntities,
   event: AuditEventInput,
 ): Promise<void> {
-  await entities.AuditLog.create({
+  const create = entities.AuditLog.create as (
+    args: AuditCreateArgs,
+  ) => Promise<unknown>;
+  await create({
     data: {
       actorId: event.actorId ?? null,
       actorRole: event.actorRole ?? null,

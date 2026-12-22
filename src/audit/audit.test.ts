@@ -6,7 +6,7 @@ describe("recordAuditEvent (#13 AC-3)", () => {
     const created: unknown[] = [];
     const entities: AuditEntities = {
       AuditLog: {
-        create: async (args) => {
+        create: async (args: { data: never }) => {
           created.push(args.data);
           return args.data;
         },
