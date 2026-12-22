@@ -1,0 +1,69 @@
+name: Epic
+description: Cohesive capability or outcome grouping User Stories under one Milestone
+title: "[EPIC] "
+labels: ["type:epic"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow `AGENT.MD` Section 3. Every Epic belongs to **1 Milestone** and tracks child User Stories.
+  - type: input
+    id: milestone_note
+    attributes:
+      label: Milestone
+      description: Confirm the GitHub Milestone assigned on the right sidebar.
+      placeholder: "v0.1 Pilot Core (Saigontourist B2C)"
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Owner
+      placeholder: "uranium89 / AI Coding Agent"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - planning
+        - active
+        - done
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Outcome / Goal
+      description: What user or system outcome defines success for this Epic?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope (In Scope / Out of Scope)
+      value: |
+        - **In Scope:**
+        - **Out of Scope:**
+    validations:
+      required: true
+  - type: textarea
+    id: children
+    attributes:
+      label: Child User Stories
+      value: |
+        - [ ] #<story-id> — <short title>
+    validations:
+      required: true
+  - type: textarea
+    id: exit_criteria
+    attributes:
+      label: Exit Criteria
+      value: |
+        - [ ] All child User Stories closed and merged to `main`.
+        - [ ] End-to-end verification completed for the Milestone scope.
+        - [ ] No open Critical/High security findings introduced by this Epic.
+        - [ ] No unresolved drift or rollback debt remains.
+    validations:
+      required: true

@@ -1,0 +1,113 @@
+name: User Story (AI Coding Agent Ready)
+description: Smallest independently implementable & verifiable slice linked to an Epic and Milestone
+title: "[STORY] "
+labels: ["type:story", "status:ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Follow `AGENT.MD` Section 2. Do **not** implement code until this story has clear, testable `AC-1..N`, a parent Epic, and a Milestone.
+  - type: textarea
+    id: metadata
+    attributes:
+      label: Metadata
+      value: |
+        - **Parent Epic:** #<epic-issue-number>
+        - **Milestone:** <milestone-title>
+        - **Type:** story
+        - **Priority:** p0 | p1 | p2 | p3
+        - **Target Scope / Paths:** `<file-or-dir>`
+        - **Dependencies:** None | Blocked by #<id>
+        - **Security Risk:** low | medium | high
+        - **Rollback Strategy:** `git revert` PR
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User Story
+      value: |
+        **As a** <specific user / system actor>
+        **I want** <single concrete capability or change>
+        **So that** <measurable outcome or value>
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Current State
+      description: Verified facts, existing files/contracts, and links to related issues/ADRs.
+    validations:
+      required: true
+  - type: textarea
+    id: goals
+    attributes:
+      label: Goals & Non-Goals
+      value: |
+        ### In Scope
+        -
+
+        ### Out of Scope (Do Not Touch)
+        -
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Technical Constraints & Contracts
+      description: Interfaces, API/data schemas, invariants, env vars, error handling, compatibility rules.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & DevSecOps Considerations
+      value: |
+        - **Authn / Authz & Least Privilege:**
+        - **Input Validation & Secure Defaults:**
+        - **Data Protection / Privacy:** (No secrets or raw PII in code/logs/Git)
+        - **Supply Chain / Dependencies:**
+    validations:
+      required: true
+  - type: textarea
+    id: ac
+    attributes:
+      label: Acceptance Criteria (Given / When / Then)
+      value: |
+        - [ ] **AC-1:** Given <precondition>, when <action>, then <observable deterministic result>.
+        - [ ] **AC-2:** Given <edge case or failure>, when <action>, then <expected handling>.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Plan
+      description: Exact commands/checks (tests, lint, build, secret/SAST/SCA/IaC scans) mapped to AC-1..N.
+    validations:
+      required: true
+  - type: textarea
+    id: gitops
+    attributes:
+      label: GitOps Impact
+      value: |
+        - **Config / Manifests / IaC Changed:** None | `<paths>`
+        - **Secrets / Env Vars Required:** None | `<reference names only>`
+        - **Database / State Migrations:** None | `<forward & rollback plan>`
+        - **Target Environment(s):** None | `dev` | `staging` | `prod`
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done (DoD)
+      value: |
+        - [ ] All Acceptance Criteria (`AC-1..N`) verified with concrete command/test output.
+        - [ ] Diff is minimal, scoped strictly to this story, with no untracked hacks or dead code.
+        - [ ] No secrets, PII leaks, weakened auth/permissions, or new unmitigated Critical/High vulnerabilities introduced.
+        - [ ] Documentation, configs, and tests updated together in the same PR.
+        - [ ] PR opened against `main` with `Closes #<story-id>`, `Refs #<epic-id>`, and Milestone assigned.
+        - [ ] Required CI and security checks pass and review comments are resolved.
+        - [ ] Source branch deleted after merge (remote + local).
+        - [ ] Post-merge GitOps sync/reconciliation verified (when infra/deploy artifacts change).
+    validations:
+      required: true
