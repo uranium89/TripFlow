@@ -1,4 +1,4 @@
-import { app, page, query, route } from "@wasp.sh/spec";
+import { api, app, page, query, route } from "@wasp.sh/spec";
 import { App } from "./src/App" with { type: "ref" };
 import { EmailVerificationPage } from "./src/auth/email/EmailVerificationPage" with { type: "ref" };
 import { LoginPage } from "./src/auth/email/LoginPage" with { type: "ref" };
@@ -8,6 +8,7 @@ import { SignupPage } from "./src/auth/email/SignupPage" with { type: "ref" };
 import { userSignupFields } from "./src/auth/email/userSignupFields" with { type: "ref" };
 import { HomePage } from "./src/home/HomePage" with { type: "ref" };
 import { getMe } from "./src/auth/queries" with { type: "ref" };
+import { healthCheck } from "./src/health" with { type: "ref" };
 
 export default app({
   name: "tripflow",
@@ -35,12 +36,14 @@ export default app({
     onAuthFailedRedirectTo: "/login",
   },
   emailSender: {
-    provider: "Dummy",
+    provider: "SMTP",
+    defaultFrom: { name: "TripFlow", email: "no-reply@example.com" },
   },
   client: {
     rootComponent: App,
   },
   spec: [
+    api("GET", "/health", healthCheck, { auth: false }),
     query(getMe, { entities: ["User"] }),
     route("HomeRoute", "/", page(HomePage)),
     route("LoginRoute", "/login", page(LoginPage)),
