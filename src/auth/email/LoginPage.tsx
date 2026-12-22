@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { LoginForm } from "wasp/client/auth";
+import { vi } from "../../i18n/vi";
 import { AuthLayout } from "../AuthLayout";
 
 export function LoginPage() {
@@ -8,17 +9,17 @@ export function LoginPage() {
       <LoginForm />
       <br />
       <span className="text-sm font-medium text-neutral-900">
-        Don&apos;t have an account yet?{" "}
+        {vi.auth.noAccountYet}{" "}
         <Link to="/signup" className="font-semibold underline">
-          Go to signup
+          {vi.auth.goToSignup}
         </Link>
         .
       </span>
       <br />
       <span className="text-sm font-medium text-neutral-900">
-        Forgot your password?{" "}
+        {vi.auth.forgotPassword}{" "}
         <Link to="/request-password-reset" className="font-semibold underline">
-          Reset it
+          {vi.auth.resetIt}
         </Link>
         .
       </span>

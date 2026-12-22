@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { SignupForm } from "wasp/client/auth";
+import { vi } from "../../i18n/vi";
 import { AuthLayout } from "../AuthLayout";
 
 export function SignupPage() {
@@ -10,12 +11,12 @@ export function SignupPage() {
           {
             name: "username",
             type: "input",
-            label: "Username",
+            label: vi.auth.usernameLabel,
             validations: {
-              required: "Username is required",
+              required: vi.auth.usernameRequired,
               minLength: {
                 value: 6,
-                message: "Username must be at least 6 characters long",
+                message: vi.auth.usernameMinLength,
               },
             },
           },
@@ -23,9 +24,9 @@ export function SignupPage() {
       />
       <br />
       <span className="text-sm font-medium text-neutral-900">
-        Already have an account?{" "}
+        {vi.auth.alreadyHaveAccount}{" "}
         <Link to="/login" className="font-semibold underline">
-          Go to login
+          {vi.auth.goToLogin}
         </Link>
         .
       </span>
